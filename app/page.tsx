@@ -109,8 +109,8 @@ export default function Page() {
             <em className="gold">AI gives you the time and room to use it.</em>
           </h1>
           <p className="center hero-sub">
-            AI Breakthrough helps skilled 9-to-5 professionals use AI to get hours back at work,
-            grow in their career, and, if they want, build something of their own on the side.
+            AI Breakthrough helps skilled 9-to-5 professionals use AI to save time at work,
+            earn more in their career, and build something of their own.
           </p>
         </div>
         <div className="wrap" style={{ maxWidth: 720, marginTop: 28 }}>
