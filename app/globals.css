@@ -201,7 +201,7 @@ li { margin-bottom: 8px; }
 .icon { font-size: 32px; color: var(--gold-deep); margin-bottom: 8px; line-height: 1.2; }
 
 /* Roadmap */
-.roadmap { position: relative; width: 100%; max-width: 1000px; height: 520px; margin: 0 auto; }
+.roadmap { position: relative; width: 100%; max-width: 1000px; height: 580px; margin: 0 auto; }
 .rl { position: absolute; border-color: var(--gold); border-style: dotted; }
 .rl1 { left: 13%; top: 210px; width: 31%; height: 130px; border-width: 0 3px 3px 0; border-bottom-right-radius: 100% 100%; }
 .rl2 { left: 44%; top: 80px; width: 30%; height: 130px; border-width: 3px 0 0 3px; border-top-left-radius: 100% 100%; }
@@ -210,11 +210,12 @@ li { margin-bottom: 8px; }
 .step2 { left: 44%; top: 210px; }
 .step3 { left: 74%; top: 80px; }
 .rn {
-  position: absolute; left: 0; top: 0; margin: -24px 0 0 -24px; width: 48px; height: 48px; border-radius: 50%;
-  background: var(--gold); color: var(--navy); font-weight: 700; font-size: 18px;
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(201, 162, 77, 0.22);
+  position: absolute; left: 0; top: 0; margin: -9px 0 0 -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 6px rgba(201, 162, 77, 0.22);
 }
 .rc { position: absolute; left: 36px; top: 34px; width: 220px; }
+.rc-icon { display: block; color: var(--gold-deep); margin-bottom: 8px; }
+.rc-week { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
 .rc-title { font-family: var(--serif); font-size: 20px; color: var(--gold-deep); margin-bottom: 6px; }
 .rc-body { font-size: 15px; line-height: 1.55; color: var(--text); }
 
@@ -258,13 +259,14 @@ li { margin-bottom: 8px; }
   .year-legend { flex-wrap: wrap; margin: 0 0 32px; white-space: normal; gap: 6px 16px; }
   .terminal-body { font-size: 11.5px; padding: 14px; }
   .roadmap { height: auto; position: relative; padding-left: 0; }
-  .roadmap::before {
-    content: ""; position: absolute; left: 23px; top: 24px; bottom: 60px;
+  .step:not(:last-child)::after {
+    content: ""; position: absolute; left: 22px; top: 20px; bottom: -56px;
     border-left: 3px dotted var(--gold);
   }
+  .rn { z-index: 1; }
   .rl { display: none; }
   .step, .step1, .step2, .step3 { position: relative; left: auto; top: auto; padding-left: 68px; margin-bottom: 36px; }
   .step:last-child { margin-bottom: 0; }
-  .rn { left: 0; top: 0; margin: 0; }
+  .rn { left: 14px; top: 11px; margin: 0; }
   .rc { position: static; width: auto; padding-top: 6px; }
 }
