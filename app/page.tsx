@@ -101,16 +101,13 @@ export default function Page() {
       <section className="section hero">
         <div className="wrap" style={{ maxWidth: 831 }}>
           <div className="center">
-            <span className="badge">✦ AI Breakthrough &nbsp;|&nbsp; For white-collar professionals</span>
+            <span className="badge">For White-Collar Professionals with 5+ Years of Experience</span>
           </div>
           <h1 className="hero-title">
-            You already have the talent.
-            <br />
-            <em className="gold">AI gives you the time and room to use it.</em>
+            Automate Your Work <em className="gold">in 30 Days with AI</em>
           </h1>
           <p className="center hero-sub">
-            AI Breakthrough helps skilled 9-to-5 professionals learn the right AI skills to save time at work,
-            earn more in their career, and build something of their own.
+            You bought into years of corporate. Now it&rsquo;s time to buy your life back.
           </p>
         </div>
         <div className="wrap" style={{ maxWidth: 720, marginTop: 28 }}>

@@ -52,7 +52,7 @@ li { margin-bottom: 8px; }
   border-radius: 999px;
   margin-top: 20px;
 }
-.hero-title { font-size: 34px; line-height: 1.12; text-align: center; margin: 14px 0 6px; }
+.hero-title { font-size: min(34px, 4.8vw); white-space: nowrap; line-height: 1.12; text-align: center; margin: 14px 0 6px; }
 .hero-sub { font-size: 16px; line-height: 1.5; margin: 2px 0 4px; }
 .fineprint { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 
