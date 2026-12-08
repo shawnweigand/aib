@@ -44,9 +44,9 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       url: CALENDLY_URL,
       parentElement: container.current,
       pageSettings: {
-        backgroundColor: "14171F",
-        textColor: "F1EDE4",
-        primaryColor: "E3C48D",
+        backgroundColor: "F7F2E6",
+        textColor: "14233F",
+        primaryColor: "8A6516",
         hideGdprBanner: true,
       },
       // Only forward UTMs that are actually present (avoids "undefined" strings).

@@ -1,4 +1,6 @@
 import { BookingProvider, CtaButton } from "@/components/BookingModal";
+import { Fragment } from "react";
+import ScrollReveal from "@/components/ScrollReveal";
 
 type Testimonial = {
   headline: React.ReactNode;
@@ -83,6 +85,57 @@ function Card({ t }: { t: Testimonial }) {
   );
 }
 
+const WEEK_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const DAY_HOURS = Array.from({ length: 12 }, (_, i) => i + 7); // 7 AM to 7 PM
+const hourLabel = (h: number) => `${h % 12 === 0 ? 12 : h % 12}${h < 12 ? "a" : "p"}`;
+const isWorkHour = (d: number, h: number) => h >= 9 && h < 17;
+
+// First video testimonial (Vimeo video ID).
+const JACK = {
+  name: "Jack",
+  company: "Ziff Davis",
+  headline: <>{gold("Hours saved")} and gained {gold("AI career skills")}</>,
+  vimeoId: "1253608266",
+};
+
+const YEAR_SPLIT = [
+  { key: "sleep", label: "Sleeping", months: 4, pct: 33 },
+  { key: "work", label: "Working", months: 3, pct: 22 },
+  { key: "life", label: "Life admin", months: 2, pct: 15 },
+  { key: "you", label: "For you", months: 3, pct: 30 },
+];
+
+const TERMINAL_LINES: { t: string; c?: string }[] = [
+  { t: "$ npx create-ai-agent@latest --advanced" },
+  { t: "✔ Installing 1,284 packages...", c: "dim" },
+  { t: "$ python agent.py" },
+  { t: "Traceback (most recent call last):", c: "err" },
+  { t: '  File "agent.py", line 42, in <module>', c: "dim" },
+  { t: "ModuleNotFoundError: No module named 'langchain_core'", c: "err" },
+  { t: "$ pip install langchain_core" },
+  { t: "ERROR: Failed building wheel for tokenizers", c: "err" },
+  { t: '$ # hour 6 of my "quick weekend project"', c: "dim" },
+];
+
+const FAQS = [
+  {
+    q: "Do I need to be technical?",
+    a: "No. If you can write an email, you can do this. We start from where you are, not from where an engineer would.",
+  },
+  {
+    q: "Do I have to start a business?",
+    a: "No, it's optional. Many people join just to get time back at work or to grow in their current role. But the skills you use to automate your work are the same ones that have helped others launch businesses of their own, by turning the workflows they built at their job into services, products and side income.",
+  },
+  {
+    q: "What happens on the call?",
+    a: "It's a conversation about your role, the work taking your time and what you'd automate first. You'll get honest feedback on whether this program is the right next step.",
+  },
+  {
+    q: "Will I get guaranteed results?",
+    a: "No one can promise that. Results depend on your role and the effort you put in. What we can promise is a clear plan and real support while you build it.",
+  },
+];
+
 function VideoPlaceholder({ label, sub, size }: { label: string; sub: string; size: "lg" | "sm" }) {
   return (
     <div className={`video-ph video-ph-${size}`}>
@@ -96,15 +149,16 @@ function VideoPlaceholder({ label, sub, size }: { label: string; sub: string; si
 export default function Page() {
   return (
     <BookingProvider>
+    <ScrollReveal />
     <main>
       {/* Hero */}
-      <section className="section hero">
+      <section className="section">
         <div className="wrap" style={{ maxWidth: 831 }}>
           <div className="center">
             <span className="badge">For White-Collar Professionals with 5+ Years of Experience</span>
           </div>
           <h1 className="hero-title">
-            Automate Your Work <em className="gold">in 30 Days with AI</em>
+            Automate Your Work in <span className="hl">30 Days</span> with AI
           </h1>
           <p className="center hero-sub">
             You bought into years of corporate. Now it&rsquo;s time to buy your life back.
@@ -129,10 +183,32 @@ export default function Page() {
         <div className="wrap">
           <h2 className="center">You&apos;re in good company</h2>
           <p className="center" style={{ marginBottom: 28 }}>
-            Hear from professionals who put AI to work in their own lives.
+            Hear from professionals who put AI to work and got their time back.
           </p>
           <div className="video-grid">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
+            <div className="vt">
+              <div className="vt-media">
+                {JACK.vimeoId ? (
+                  <iframe
+                    src={`https://player.vimeo.com/video/${JACK.vimeoId}?dnt=1`}
+                    title={`${JACK.name}, ${JACK.company}`}
+                    loading="lazy"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <VideoPlaceholder size="sm" label="JACK'S VIDEO GOES HERE" sub="Add the Vimeo video ID" />
+                )}
+              </div>
+              <div className="vt-meta">
+                <div className="vt-head">{JACK.headline}</div>
+                <div className="vt-who">
+                  <span className="vt-name">{JACK.name}</span>
+                  <span className="vt-role">{JACK.company}</span>
+                </div>
+              </div>
+            </div>
+            {[2, 3, 4, 5, 6].map((n) => (
               <VideoPlaceholder key={n} size="sm" label={`VIDEO TESTIMONIAL ${n}`} sub="Name, Job title" />
             ))}
           </div>
@@ -151,63 +227,95 @@ export default function Page() {
       <section className="section">
         <div className="wrap" style={{ maxWidth: 760 }}>
           <h2 className="center">
-            You&apos;re using AI. Is it giving you your <em>best life</em>?
+            You&apos;ve given corporate your years. Are you getting your <span className="hl">life back</span>?
           </h2>
           <p className="center">
-            Most people open a chat window, get a decent answer, and go back to the same long days.
-            Nobody showed you how to point AI at your actual job and goals.
-          </p>
-          <p className="center">
-            That&apos;s not a personal failing, <em>it&apos;s a missing system</em>.{" "}
-            <strong className="strong">AI works best when it&apos;s built around you.</strong>
+            That&apos;s not a personal failure, <em>it&apos;s a missing system</em>.{" "}
+            <strong className="strong">
+              Most people use AI wrong. Build it around your work and hours of busywork disappear.
+            </strong>
           </p>
         </div>
-        <div className="wrap photos">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="photo photo-left"
-            src="/img/training-in-person.jpg"
-            alt="Leading an in-person Claude training session with a team"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="photo photo-right"
-            src="/img/training-virtual.jpg"
-            alt="Teaching a live virtual session with 20+ attendees"
-          />
+        <div className="wrap">
+          <div className="week">
+            <p className="year-title">Where your year goes</p>
+            <div className="year-bar">
+              {YEAR_SPLIT.map((y) => (
+                <div className={`year-seg ${y.key}`} key={y.key} style={{ flexBasis: `${y.pct}%` }} />
+              ))}
+            </div>
+            <div className="year-legend">
+              {YEAR_SPLIT.map((y) => (
+                <span key={y.key}>
+                  <i className={`dot ${y.key}`} />
+                  <b>{y.label}</b> {y.months} months
+                </span>
+              ))}
+            </div>
+            <div className="week-grid">
+              <div />
+              {WEEK_DAYS.map((d) => (
+                <div className="week-day" key={d}>{d}</div>
+              ))}
+              {DAY_HOURS.map((h) => (
+                <Fragment key={h}>
+                  <div className="week-hour">{hourLabel(h)}</div>
+                  {WEEK_DAYS.map((d, di) => (
+                    <div
+                      key={d}
+                      className={isWorkHour(di, h) ? "week-cell work" : "week-cell"}
+                      style={{ "--i": (h - 9) * 5 + di } as React.CSSProperties}
+                    />
+                  ))}
+                </Fragment>
+              ))}
+            </div>
+            <p className="week-cap">
+              <span className="hl red">3 months</span> of your year, spent at work.
+            </p>
+          </div>
+        </div>
+        <div className="wrap" style={{ maxWidth: 700, marginTop: 56 }}>
+          <div className="callout">
+            <h3>AI isn&apos;t coming for the people who use it.</h3>
+            <p>
+              It&apos;s coming for the people who don&apos;t. Learn it first, and you&apos;re the one
+              companies can&apos;t afford to lose.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Goals */}
       <section className="section alt">
         <div className="wrap">
-          <h2 className="center">Where do you want AI to take you?</h2>
+          <h2 className="center">What would you do with the time back?</h2>
           <p className="center" style={{ marginBottom: 32 }}>
-            Everyone starts in a different place. Most people we work with want one of these three things.
+            Automating the busywork gives you room for what matters. Most people we work with want one of these three things.
           </p>
           <div className="cards3">
             <div className="card">
               <div className="icon">🕒&#xFE0E;</div>
-              <h3>More time for the people you love</h3>
+              <h3>More hours for the people you love</h3>
               <p>
                 Automate the repetitive work that eats your week, so you can close the laptop on time
-                and be present with friends and family.
+                and spend those hours with the people you love.
               </p>
             </div>
             <div className="card">
               <div className="icon">🏆&#xFE0E;</div>
               <h3>More growth in your career</h3>
               <p>
-                Become the person who gets more done with better quality. That&apos;s the kind of person
-                who gets promoted, paid more, and limitless new job opportunities.
+                Your experience plus automation makes you the person who gets more done at a higher
+                standard. That&apos;s who gets promoted, paid more, and offered new opportunities.
               </p>
             </div>
             <div className="card">
               <div className="icon">💡&#xFE0E;</div>
-              <h3>An income of your own</h3>
+              <h3>More income built on what you know</h3>
               <p>
-                The same AI skills that free up your time at work can also power a side income, built
-                around what you already know.
+                The same AI skills that free up your time at work can power income of your own, built
+                around what you&apos;ve spent years learning.
               </p>
             </div>
           </div>
@@ -217,10 +325,10 @@ export default function Page() {
       {/* Roadmap */}
       <section className="section">
         <div className="wrap">
-          <h2 className="center">One skill set. Three ways to use it.</h2>
+          <h2 className="center">Automated in <span className="hl">30 days</span>. Here&apos;s how.</h2>
           <p className="center" style={{ marginBottom: 32 }}>
-            You don&apos;t need to learn a different toolkit for each goal. Learn it once, then point it
-            where you want.
+            No technical background needed. In 30 days you go from doing the work to running the
+            system that does it.
           </p>
           <div className="roadmap">
             <div className="rl rl1" />
@@ -228,20 +336,20 @@ export default function Page() {
             <div className="step step1">
               <div className="rn">1</div>
               <div className="rc">
-                <div className="rc-title">Find your direction</div>
+                <div className="rc-title">Find what to automate</div>
                 <div className="rc-body">
-                  We start with you: your role, your strengths and what you want more of. Then we pick the
-                  places where AI will make the biggest difference.
+                  We map your week and find the tasks that cost you the most time. Then we pick the
+                  first ones where AI will make the biggest difference.
                 </div>
               </div>
             </div>
             <div className="step step2">
               <div className="rn">2</div>
               <div className="rc">
-                <div className="rc-title">Build your system</div>
+                <div className="rc-title">Build your automations</div>
                 <div className="rc-body">
-                  You set up AI workflows that fit how you actually work, not generic prompts that sound
-                  like everyone else&apos;s.
+                  You build AI workflows around your actual job, not generic prompts that sound like
+                  everyone else&apos;s.
                 </div>
               </div>
             </div>
@@ -250,8 +358,8 @@ export default function Page() {
               <div className="rc">
                 <div className="rc-title">Put it to work</div>
                 <div className="rc-body">
-                  Use it to free up time, show visible results at your job, or start something on the side,
-                  with support while you do it.
+                  Run it on your real work and get the hours back. Then spend that time growing at your
+                  job or building something of your own, with support while you do it.
                 </div>
               </div>
             </div>
@@ -259,18 +367,52 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Fit */}
+      {/* Wasted learning */}
       <section className="section alt">
+        <div className="wrap" style={{ maxWidth: 760 }}>
+          <h2 className="center">
+            Don&apos;t spend your <span className="hl">weekends</span> fighting a terminal
+          </h2>
+          <p className="center">
+            Most people teach themselves AI the hard way: vibe-coding something too technical and losing
+            hours to errors they don&apos;t understand.
+          </p>
+          <div className="terminal" aria-hidden="true">
+            <div className="terminal-bar">
+              <i /><i /><i />
+              <span>zsh — weekend-project</span>
+            </div>
+            <div className="terminal-body">
+              {TERMINAL_LINES.map((l, i) => (
+                <div className={`tl ${l.c ?? ""}`} style={{ "--n": i } as React.CSSProperties} key={i}>
+                  {l.t}
+                </div>
+              ))}
+              <div className="tl" style={{ "--n": TERMINAL_LINES.length } as React.CSSProperties}>
+                $ <span className="cursor" />
+              </div>
+            </div>
+          </div>
+          <p className="center" style={{ marginTop: 28 }}>
+            <strong className="strong">
+              You don&apos;t need to code. You need to automate the work you already know.
+            </strong>
+          </p>
+        </div>
+      </section>
+
+      {/* Fit */}
+      <section className="section">
         <div className="wrap" style={{ maxWidth: 960 }}>
           <h2 className="center" style={{ marginBottom: 28 }}>Is this a fit?</h2>
           <div className="cards2">
             <div className="card">
               <h4>This is for you if you</h4>
               <ul>
-                <li>Work a skilled office job and have real experience in your field</li>
-                <li>Feel you&apos;re capable of more than your current days allow</li>
-                <li>Want AI to work for you, not just to play with it</li>
-                <li>Are ready to put in focused effort</li>
+                <li>Have 5+ years of experience in a corporate or white-collar role</li>
+                <li>Feel buried in repetitive work that keeps you at your desk too long</li>
+                <li>Want to use AI to automate it, not just play with it</li>
+                <li>Are ready to put in focused effort for 30 days</li>
               </ul>
             </div>
             <div className="card">
@@ -286,40 +428,54 @@ export default function Page() {
       </section>
 
       {/* Call CTA */}
-      <section className="section">
+      <section className="section alt">
         <div className="wrap center" style={{ maxWidth: 700 }}>
           <h2>Start with a free strategy call</h2>
           <p style={{ marginBottom: 16 }}>
-            On the call, we&apos;ll look at where you are, where you want to go, and where AI can help
-            you most. If AI Breakthrough looks like a good fit, we&apos;ll talk about next steps. If it
-            doesn&apos;t, you&apos;ll still leave with a clearer picture.
+            On the call, we&apos;ll look at your role, the work eating your time, and what you could
+            automate in the next 30 days. If AI Breakthrough looks like a good fit, we&apos;ll talk
+            about next steps. If it doesn&apos;t, you&apos;ll still leave with a clearer picture.
           </p>
           <div style={{ marginTop: 16 }}>
             <CtaButton />
           </div>
         </div>
+        <div className="wrap photos" style={{ marginTop: 56 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="photo photo-left"
+            src="/img/training-in-person.jpg"
+            alt="Leading an in-person Claude training session with a team"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="photo photo-right"
+            src="/img/training-virtual.jpg"
+            alt="Teaching a live virtual session with 20+ attendees"
+          />
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="section alt">
+      <section className="section">
         <div className="wrap" style={{ maxWidth: 700 }}>
           <h2 className="center" style={{ marginBottom: 24 }}>Questions, answered</h2>
-          <h4>Do I need to be technical?</h4>
-          <p>No. If you can write an email, you can do this. We start from where you are, not from where an engineer would.</p>
-          <h4>I&apos;m not sure I want to start a business. Is this still for me?</h4>
-          <p>Yes. Many people join just to get time back at work or to grow in their current role. The side income is optional.</p>
-          <h4>What happens on the call?</h4>
-          <p>It&apos;s a conversation about your role, your goals and what&apos;s getting in the way. You&apos;ll get honest feedback on whether this program is the right next step.</p>
-          <h4>Will I get guaranteed results?</h4>
-          <p>No one can promise that. Results depend on your situation and the effort you put in. What we can promise is a clear plan and real support while you work it.</p>
+          <div className="faq">
+            {FAQS.map((f) => (
+              <details className="faq-item" key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Closing */}
-      <section className="section">
+      <section className="section alt">
         <div className="wrap center" style={{ maxWidth: 700 }}>
-          <h2>Your best self is a conversation away.</h2>
-          <p style={{ marginBottom: 24 }}>Take 45 minutes to figure out what AI could change for you.</p>
+          <h2>Your life is <span className="hl">worth more</span> than the busywork.</h2>
+          <p style={{ marginBottom: 24 }}>Take 45 minutes to see what you could automate in the next 30 days.</p>
           <CtaButton />
         </div>
       </section>
