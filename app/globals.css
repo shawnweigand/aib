@@ -144,7 +144,7 @@ li { margin-bottom: 8px; }
 .year-seg.work, .dot.work { background: #f6c6c0; }
 .year-seg.life, .dot.life { background: #ddd5bf; }
 .year-seg.you, .dot.you { background: #e8c872; }
-.year-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; font-size: 13px; color: var(--text); margin-bottom: 40px; }
+.year-legend { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px 18px; font-size: 13px; color: var(--text); margin: 0 -48px 40px; white-space: nowrap; }
 .year-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .year-legend b { color: var(--navy); }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -255,6 +255,7 @@ li { margin-bottom: 8px; }
   .week-cell { height: 20px; border-radius: 4px; }
   .week-hour { font-size: 9px; padding-right: 4px; }
   .week-cap { font-size: 22px; }
+  .year-legend { flex-wrap: wrap; margin: 0 0 32px; white-space: normal; gap: 6px 16px; }
   .terminal-body { font-size: 11.5px; padding: 14px; }
   .roadmap { height: auto; position: relative; padding-left: 0; }
   .roadmap::before {

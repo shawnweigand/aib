@@ -364,6 +364,9 @@ export default function Page() {
               </div>
             </div>
           </div>
+          <div className="center" style={{ marginTop: 80 }}>
+            <CtaButton />
+          </div>
         </div>
       </section>
 
@@ -430,7 +433,7 @@ export default function Page() {
       {/* Call CTA */}
       <section className="section alt">
         <div className="wrap center" style={{ maxWidth: 700 }}>
-          <h2>Start with a free strategy call</h2>
+          <h2>Start with a <span className="hl">free strategy call</span></h2>
           <p style={{ marginBottom: 16 }}>
             On the call, we&apos;ll look at your role, the work eating your time, and what you could
             automate in the next 30 days. If AI Breakthrough looks like a good fit, we&apos;ll talk
