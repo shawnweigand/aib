@@ -31,12 +31,12 @@ const column1: Testimonial[] = [
 ];
 const column2: Testimonial[] = [
   {
-    headline: <>{gold("Validated")} AI business idea</>,
+    headline: <>{gold("Saved 8 hours")} per week</>,
     quote:
-      "He really understood what I needed and delivered exactly as discussed. He also suggested improvements I hadn't even thought about, which added extra value.",
-    name: "Zubair",
-    role: "FlowSecAI",
-    avatar: "/img/zubair.jpg",
+      "We automated our job onboarding, inventory and pipeline tracking, saving me at least 8 hours a week. I've used that time to tighten up our internal processes, respond to clients faster, and make sure no jobs fall through the cracks.",
+    name: "Jenna",
+    role: "Redmax Events",
+    avatar: "/img/jenna.jpg",
   },
   {
     headline: <>[Outcome headline with a few {gold("key words")} in gold]</>,
@@ -48,18 +48,20 @@ const column2: Testimonial[] = [
 ];
 const column3: Testimonial[] = [
   {
-    headline: <>[Outcome headline with a few {gold("key words")} in gold]</>,
-    quote: "[Written testimonial 6: a short one-liner.]",
-    name: "Name",
-    role: "Job title, Company",
-  },
-  {
     headline: <>{gold("40 hires in 6 months")} for new leadership role</>,
     quote:
       "We built our Global Technology Center of Excellence faster than we thought possible. The hiring automation Shawn helped us build was a big reason why.",
     name: "Tami",
     role: "The Estée Lauder Companies",
     avatar: "/img/tami.jpg",
+  },
+  {
+    headline: <>{gold("Validated")} AI business idea</>,
+    quote:
+      "He really understood what I needed and delivered exactly as discussed. He also suggested improvements I hadn't even thought about, which added extra value.",
+    name: "Zubair",
+    role: "FlowSecAI",
+    avatar: "/img/zubair.jpg",
   },
 ];
 
