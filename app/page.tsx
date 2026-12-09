@@ -92,13 +92,30 @@ const DAY_HOURS = Array.from({ length: 12 }, (_, i) => i + 7); // 7 AM to 7 PM
 const hourLabel = (h: number) => `${h % 12 === 0 ? 12 : h % 12}${h < 12 ? "a" : "p"}`;
 const isWorkHour = (d: number, h: number) => h >= 9 && h < 17;
 
-// First video testimonial (Vimeo video ID).
-const JACK = {
-  name: "Jack",
-  company: "Ziff Davis",
-  headline: <>{gold("Hours saved")} and gained {gold("AI career skills")}</>,
-  vimeoId: "1253608266",
+// Video testimonials (Vimeo video IDs). `portrait` videos are vertical (9:16).
+type VideoTestimonial = {
+  name: string;
+  company: string;
+  headline: React.ReactNode;
+  vimeoId: string;
+  portrait?: boolean;
 };
+
+const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
+  {
+    name: "Jack",
+    company: "Ziff Davis",
+    headline: <>{gold("Hours saved")} and gained {gold("AI career skills")}</>,
+    vimeoId: "1253608266",
+  },
+  {
+    name: "Jordan",
+    company: "The Estée Lauder Companies",
+    headline: <>Landed a {gold("full-time automation job")}</>,
+    vimeoId: "1253755018",
+    portrait: true,
+  },
+];
 
 const YEAR_SPLIT = [
   { key: "sleep", label: "Sleeping", months: 4, pct: 33 },
@@ -138,9 +155,32 @@ const FAQS = [
   },
 ];
 
-function VideoPlaceholder({ label, sub, size }: { label: string; sub: string; size: "lg" | "sm" }) {
+function VideoCard({ t }: { t: VideoTestimonial }) {
   return (
-    <div className={`video-ph video-ph-${size}`}>
+    <div className={t.portrait ? "vt portrait" : "vt"}>
+      <div className="vt-media">
+        <iframe
+          src={`https://player.vimeo.com/video/${t.vimeoId}?dnt=1`}
+          title={`${t.name}, ${t.company}`}
+          loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+        />
+      </div>
+      <div className="vt-meta">
+        <div className="vt-head">{t.headline}</div>
+        <div className="vt-who">
+          <span className="vt-name">{t.name}</span>
+          <span className="vt-role">{t.company}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VideoPlaceholder({ label, sub, size, wide }: { label: string; sub: string; size: "lg" | "sm"; wide?: boolean }) {
+  return (
+    <div className={`video-ph video-ph-${size}${wide ? " video-ph-wide" : ""}`}>
       <div className="video-ph-icon">&#9654;</div>
       <div className="video-ph-label">{label}</div>
       <div className="video-ph-sub">{sub}</div>
@@ -188,30 +228,11 @@ export default function Page() {
             Hear from professionals who put AI to work and got their time back.
           </p>
           <div className="video-grid">
-            <div className="vt">
-              <div className="vt-media">
-                {JACK.vimeoId ? (
-                  <iframe
-                    src={`https://player.vimeo.com/video/${JACK.vimeoId}?dnt=1`}
-                    title={`${JACK.name}, ${JACK.company}`}
-                    loading="lazy"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <VideoPlaceholder size="sm" label="JACK'S VIDEO GOES HERE" sub="Add the Vimeo video ID" />
-                )}
-              </div>
-              <div className="vt-meta">
-                <div className="vt-head">{JACK.headline}</div>
-                <div className="vt-who">
-                  <span className="vt-name">{JACK.name}</span>
-                  <span className="vt-role">{JACK.company}</span>
-                </div>
-              </div>
-            </div>
-            {[2, 3, 4, 5, 6].map((n) => (
-              <VideoPlaceholder key={n} size="sm" label={`VIDEO TESTIMONIAL ${n}`} sub="Name, Job title" />
+            {VIDEO_TESTIMONIALS.map((t) => (
+              <VideoCard key={t.vimeoId} t={t} />
+            ))}
+            {[3, 4, 5, 6].map((n) => (
+              <VideoPlaceholder key={n} size="sm" wide={n === 3} label={`VIDEO TESTIMONIAL ${n}`} sub="Name, Job title" />
             ))}
           </div>
           <div className="tgrid">
