@@ -142,8 +142,8 @@ const FAQS = [
     a: "No. If you can write an email, you can do this. We start from where you are, not from where an engineer would.",
   },
   {
-    q: "Do I have to start a business?",
-    a: "No, it's optional. Many people join just to get time back at work or to grow in their current role. But the skills you use to automate your work are the same ones that have helped others launch businesses of their own, by turning the workflows they built at their job into services, products and side income.",
+    q: "Will this help me earn more?",
+    a: "It can. When you automate the busywork, you get time back for higher-value work, and being the person who gets more done is what gets people promoted and paid more. Some also use the same skills to launch businesses of their own, by turning the workflows they built at their job into services, products and side income. That part is optional.",
   },
   {
     q: "What happens on the call?",
@@ -246,7 +246,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Problem */}
+      {/* Problem (hidden for now: remove this comment wrapper to restore)
       <section className="section">
         <div className="wrap" style={{ maxWidth: 760 }}>
           <h2 className="center">
@@ -308,8 +308,9 @@ export default function Page() {
           </div>
         </div>
       </section>
+      */}
 
-      {/* Goals */}
+      {/* Goals (hidden for now: remove this comment wrapper to restore)
       <section className="section alt">
         <div className="wrap">
           <h2 className="center">What would you do with the time back?</h2>
@@ -344,8 +345,9 @@ export default function Page() {
           </div>
         </div>
       </section>
+      */}
 
-      {/* Roadmap */}
+      {/* Roadmap (hidden for now: remove this comment wrapper to restore)
       <section className="section">
         <div className="wrap">
           <h2 className="center">Automated in <span className="hl">30 days</span>. Here&apos;s how.</h2>
@@ -398,8 +400,9 @@ export default function Page() {
           </div>
         </div>
       </section>
+      */}
 
-      {/* Wasted learning */}
+      {/* Wasted learning (hidden for now: remove this comment wrapper to restore)
       <section className="section alt">
         <div className="wrap" style={{ maxWidth: 760 }}>
           <h2 className="center">
@@ -432,6 +435,7 @@ export default function Page() {
           </p>
         </div>
       </section>
+      */}
 
       {/* Fit */}
       <section className="section">
