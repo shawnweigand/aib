@@ -112,7 +112,7 @@ const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     name: "Jordan",
     company: "The Estée Lauder Companies",
     headline: <>Landed a {gold("full-time automation job")}</>,
-    vimeoId: "1253755018",
+    vimeoId: "1253996533",
     portrait: true,
   },
 ];
